@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Contracts/**;ReferencePlugin/**;Acceptance/**;artifacts/**</DefaultItemExcludes>
+    <ReferencePackage>$(MSBuildProjectDirectory)/ReferencePlugin/bin/$(Configuration)/net8.0/win-x64/</ReferencePackage>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="Contracts/YoloVision.Contracts.csproj" />
+    <ProjectReference Include="ReferencePlugin/YoloVision.Onnx.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <None Update="Samples/bus.png;Samples/empty.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="README.md" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="StageReferencePlugin" AfterTargets="Build">
+    <ItemGroup><PackageFile Include="$(ReferencePackage)**/*" Exclude="$(ReferencePackage)**/*.pdb" /></ItemGroup>
+    <Copy SourceFiles="@(PackageFile)" DestinationFiles="@(PackageFile->'$(TargetDir)Plugins/Ultralytics/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="PublishReferencePlugin" BeforeTargets="ComputeFilesToPublish" DependsOnTargets="StageReferencePlugin">
+    <ItemGroup>
+      <SdkSource Include="Contracts/*.cs;Contracts/*.csproj;ReferencePlugin/*.cs;ReferencePlugin/*.csproj;ReferencePlugin/plugin.json" />
+      <ResolvedFileToPublish Include="@(SdkSource)" RelativePath="SDK/%(Identity)" CopyToPublishDirectory="PreserveNewest" />
+      <ResolvedFileToPublish Include="@(PackageFile)" RelativePath="Plugins/Ultralytics/%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+</Project>

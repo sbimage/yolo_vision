@@ -1,0 +1,8 @@
+.vs/
+[Bb]in/
+[Oo]bj/
+artifacts/
+*.user
+*.suo
+__pycache__/
+yolo_vision/Ultralytics/

@@ -1,0 +1,33 @@
+{
+  "id": "ultralytics.onnx.cpu",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "assembly": "YoloVision.Onnx.dll",
+  "entryType": "YoloVision.Onnx.YoloPlugin",
+  "models": [
+    {
+      "id": "yolov8n",
+      "name": "目标检测 · yolov8n",
+      "task": "Detection",
+      "decoder": "v8-detect",
+      "weights": "models/yolov8n.onnx",
+      "labels": "models/yolov8n.labels.json"
+    },
+    {
+      "id": "yolov8n-seg",
+      "name": "实例分割 · yolov8n-seg",
+      "task": "InstanceSegmentation",
+      "decoder": "v8-segment",
+      "weights": "models/yolov8n-seg.onnx",
+      "labels": "models/yolov8n-seg.labels.json"
+    },
+    {
+      "id": "yolov8n-cls",
+      "name": "图像分类 · yolov8n-cls",
+      "task": "Classification",
+      "decoder": "v8-classify",
+      "weights": "models/yolov8n-cls.onnx",
+      "labels": "models/yolov8n-cls.labels.json"
+    }
+  ]
+}
